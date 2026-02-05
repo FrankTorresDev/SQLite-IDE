@@ -1,6 +1,8 @@
 import sys 
+from DatabaseManager import DBManager
 from PyQt6.QtWidgets import (QApplication, QWidget, QLabel, QMainWindow, QTextEdit, QSplitter,
-                              QListWidget, QVBoxLayout, QTabWidget)
+                              QListWidget, QVBoxLayout, QTabWidget, QTableView, QListView, 
+                              QPlainTextEdit)
 from PyQt6.QtCore import Qt
 
 
@@ -39,6 +41,15 @@ class MainWindow(QMainWindow):
         # output console widget
         outputConsole = QTabWidget()
 
+        #tab pages
+        query_output_tab = QTableView()
+        messages_tab = QPlainTextEdit()
+        errors_tab = QListView()
+
+        outputConsole.addTab(query_output_tab, "Results")
+        outputConsole.addTab(messages_tab, "Messages")
+        outputConsole.addTab(errors_tab, "Errors")
+
         # add widgets to right splitter
         right_splitter.addWidget(textEditor)
         right_splitter.addWidget(outputConsole)
@@ -56,10 +67,10 @@ class MainWindow(QMainWindow):
 
 
 def main():
-    app = QApplication(sys.argv)
-    window = MainWindow()
+    app = QApplication(sys.argv) #this the entire app
+    window = MainWindow() #this the gui
     window.show()
-    sys.exit(app.exec())
+    sys.exit(app.exec()) #starts the app
 
 if __name__ == "__main__":
     main()
